@@ -7,18 +7,10 @@ permissions:
   pull-requests: write
 jobs:
   review:
-    if: >
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - run: curl -fsSL https://azet.io/install.sh | sh
-      - run: >
-          ~/.azet/bin/azet -p "/review #${{ github.event.pull_request.number }}
-          and post what you find as one comment on the pull request.
-          If there is nothing, post nothing."
-        env:
-          AZET_API_KEY: ${{ secrets.AZET_API_KEY }}
-          GH_TOKEN: ${{ github.token }}
+      - uses: azet-llc/azet-action@v1
+        with:
+          api-key: ${{ secrets.AZET_API_KEY }}
