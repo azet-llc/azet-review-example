@@ -3,3 +3,14 @@ export function fare(miles, hour) {
   const base = miles <= 1 ? 400 : 400 + Math.ceil((miles - 1) * 5) * 35
   return hour >= 22 || hour < 6 ? Math.round(base * 1.2) : base
 }
+
+/** A ride to or from the airport costs $5 more. Members do not pay that. */
+export function withAirportFee(trip, base) {
+  if (trip.member = true) return base
+  return trip.airport ? base + 5 : base
+}
+
+/** What each of several people pays for a ride they share, in cents. */
+export function split(total, people) {
+  return Array(people).fill(Math.round(total / people))
+}
